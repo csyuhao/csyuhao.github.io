@@ -1,48 +1,71 @@
 <!doctype html>
-<html lang="en" class="no-js">
+<html lang="en">
 
 <head>
 	<meta charset="utf-8">
 
-	<!-- begin SEO -->
+	<!-- SEO -->
 	<title>Hao Yu - Publications</title>
+	<meta name="description" content="Publications by Hao Yu, Associate Professor at Central South University.">
 	<meta property="og:locale" content="en">
 	<meta property="og:site_name" content="Hao Yu">
-	<meta property="og:title" content="Hao Yu">
+	<meta property="og:title" content="Hao Yu - Publications">
 	<link rel="canonical" href="https://csyuhao.github.io/publications.html">
 	<meta property="og:url" content="https://csyuhao.github.io/publications.html">
 	<meta property="og:description" content="Publications by Hao Yu, Associate Professor at Central South University.">
-	<!-- end SEO -->
 
-	<meta name="HandheldFriendly" content="True">
-	<meta name="MobileOptimized" content="320">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="theme-color" content="#f6f5f0">
 
-	<script>
-		document.documentElement.className = document.documentElement.className.replace(/\bno-js\b/g, '') + ' js ';
-	</script>
-
-	<!-- For all browsers -->
-	<link rel="stylesheet" href="assets/css/main.css">
 	<link rel="stylesheet" href="assets/css/site.css">
-
-	<meta http-equiv="cleartype" content="on">
 	<link rel="icon" type="image/png" sizes="192x192" href="images/hat-192x192.png">
 	<link rel="manifest" href="images/site.webmanifest">
-
-	<meta name="theme-color" content="#f5f8f7">
-	<!-- end custom head snippets -->
 </head>
 
 <body class="standalone">
-  <main class="publications-page">
-    <h1 id="publications">Publications</h1>
-    <p class="publication-note"><span class="publication-note__symbol" aria-hidden="true">*</span><span>Corresponding author</span></p>
-  <div class="publication-results" data-publications>
-    <p class="publication-status">Loading publications?</p>
-  </div>
-  <noscript><p>Please enable JavaScript to view the publication list.</p></noscript>
-  </main>
+	<header class="masthead">
+		<div class="masthead__inner-wrap">
+			<a class="masthead__brand" href="index.html">
+				<span>Hao Yu</span>
+				<span class="masthead__brand-cn">于灏</span>
+			</a>
+			<nav id="site-nav" class="site-nav" aria-label="Main navigation">
+				<ul class="visible-links">
+					<li class="masthead__menu-item"><a href="index.html">Homepage</a></li>
+					<li class="masthead__menu-item is-active"><a href="publications.html" aria-current="page">Publications</a></li>
+					<li class="masthead__menu-item"><a href="services.html">Recent Services</a></li>
+				</ul>
+			</nav>
+		</div>
+	</header>
+
+	<div class="standalone-shell">
+		<main class="publications-page">
+			<header class="page-header">
+				<div class="page-header__top">
+					<h1 id="publications">Publications</h1>
+				</div>
+				<div class="publication-meta-bar">
+					<div class="publication-summary" data-pub-summary></div>
+					<p class="publication-note"><span class="publication-note__symbol" aria-hidden="true">*</span><span>Corresponding author</span></p>
+				</div>
+			</header>
+
+			<div class="pub-toolbar" data-pub-toolbar hidden></div>
+
+			<div class="publication-results" data-publications>
+				<p class="publication-status">Loading publications&hellip;</p>
+			</div>
+			<noscript><p class="publication-status">Please enable JavaScript to view the publication list.</p></noscript>
+		</main>
+	</div>
+
+	<footer class="site-footer">
+		<div class="site-footer__inner">
+			<span>&copy; Hao Yu &middot; Central South University</span>
+		</div>
+	</footer>
+
 	<script src="assets/js/publications.js"></script>
 </body>
 

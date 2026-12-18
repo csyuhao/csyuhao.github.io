@@ -166,7 +166,7 @@
       }
       var group = entry.type === "article" ? "journal" :
         /^(inproceedings|conference|proceedings)$/.test(entry.type) ? "conference" : "other";
-      groups[group].push({ key: entry.key, fields: fields, index: index });
+      groups[group].push({ type: entry.type, key: entry.key, fields: fields, index: index, group: group });
     });
     Object.keys(groups).forEach(function (group) {
       groups[group].sort(function (a, b) {
@@ -176,6 +176,30 @@
     return groups;
   }
 
+  function parseVenueBadge(shortvenue) {
+    var text = displayText(shortvenue || "");
+    if (!text) return { venue: "", honor: "" };
+    var match = text.match(/^(.*?)\s+(Oral|Spotlight|Best\s+(?:Student\s+)?Paper(?:\s+Award)?|Honorable\s+Mention)$/i);
+    if (match) {
+      return { venue: match[1].trim(), honor: match[2].trim() };
+    }
+    return { venue: text, honor: "" };
+  }
+
+  function formatBibtex(publication) {
+    var fields = publication.fields;
+    var order = ["title", "author", "booktitle", "journal", "school", "year", "volume", "number", "pages", "publisher", "doi", "url"];
+    var lines = ["@" + (publication.type || "misc") + "{" + publication.key + ","];
+    var present = order.filter(function (name) { return fields[name] && String(fields[name]).trim(); });
+    present.forEach(function (name, idx) {
+      var val = String(fields[name]).trim();
+      var suffix = idx === present.length - 1 ? "" : ",";
+      lines.push("  " + name + " = {" + val + "}" + suffix);
+    });
+    lines.push("}");
+    return lines.join("\n");
+  }
+
   function element(tag, className, content) {
     var node = document.createElement(tag);
     if (className) node.className = className;
@@ -183,23 +207,28 @@
     return node;
   }
 
-  function appendLinks(card, fields) {
-    var links = [];
-    [["Paper", fields.url], ["DOI", fields.doi && (/^https?:\/\//i.test(fields.doi) ? fields.doi : "https://doi.org/" + fields.doi)],
-      ["PDF", fields.pdf], ["Code", fields.code]].forEach(function (item) {
-      var url = (item[1] || "").trim();
-      if (/^https?:\/\//i.test(url) || /^(?!\/|\.\.\/)[\w./-]+$/i.test(url)) links.push([item[0], url]);
-    });
-    if (!links.length) return;
-    var row = element("p", "publication__links");
-    links.forEach(function (item) {
-      var link = element("a", "", item[0]);
-      link.href = item[1];
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
-      row.appendChild(link);
-    });
-    card.appendChild(row);
+  function svgIcon(pathMarkup, viewBox) {
+    var span = document.createElement("span");
+    span.innerHTML = '<svg aria-hidden="true" viewBox="' + (viewBox || "0 0 24 24") + '" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + pathMarkup + "</svg>";
+    return span.firstChild;
+  }
+
+  function copyToClipboard(text, onSuccess) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(onSuccess).catch(function () {});
+      return;
+    }
+    var area = document.createElement("textarea");
+    area.value = text;
+    area.style.position = "fixed";
+    area.style.opacity = "0";
+    document.body.appendChild(area);
+    area.select();
+    try {
+      document.execCommand("copy");
+      onSuccess();
+    } catch (err) {}
+    document.body.removeChild(area);
   }
 
   function createCard(publication) {
@@ -207,49 +236,176 @@
     var card = element("article", "publication");
     card.setAttribute("itemscope", "");
     card.setAttribute("itemtype", "https://schema.org/ScholarlyArticle");
-    var top = element("div", "publication__top");
+
+    var badgeInfo = parseVenueBadge(fields.shortvenue);
+    var badgesRow = element("div", "publication__badges");
+    if (badgeInfo.venue) {
+      badgesRow.appendChild(element("span", "publication__venue-badge", badgeInfo.venue));
+    }
+    if (badgeInfo.honor) {
+      var honorBadge = element("span", "publication__honor-badge");
+      honorBadge.appendChild(svgIcon('<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>'));
+      honorBadge.appendChild(document.createTextNode(badgeInfo.honor));
+      badgesRow.appendChild(honorBadge);
+    }
+    badgesRow.appendChild(element("span", "publication__year", displayText(fields.year)));
+    card.appendChild(badgesRow);
+
     var title = element("h3", "publication__title", displayText(fields.title));
     title.setAttribute("itemprop", "headline");
-    top.appendChild(title);
-    top.appendChild(element("span", "publication__year", displayText(fields.year)));
-    card.appendChild(top);
+    card.appendChild(title);
 
     var authors = element("p", "publication__authors");
     authors.setAttribute("itemprop", "author");
     var authorNames = splitAuthors(fields.author);
     var corresponding = splitAuthors(fields.corresponding || "").map(function (name) { return name.toLowerCase(); });
     authorNames.forEach(function (name, index) {
-      if (index) authors.appendChild(document.createTextNode(index === authorNames.length - 1 ?
-        (authorNames.length === 2 ? " and " : ", and ") : ", "));
+      if (index) {
+        authors.appendChild(document.createTextNode(
+          index === authorNames.length - 1 ? (authorNames.length === 2 ? " and " : ", and ") : ", "
+        ));
+      }
       authors.appendChild(element(isHaoYu(name) ? "strong" : "span", "", name));
       if (corresponding.includes(name.toLowerCase())) authors.appendChild(element("sup", "", "*"));
     });
     card.appendChild(authors);
 
     var venueName = displayText(fields.journal || fields.booktitle || fields.school || "");
-    var venue = element("p", "publication__venue", venueName);
-    if (fields.shortvenue) {
-      venue.appendChild(document.createTextNode(" ("));
-      venue.appendChild(element("b", "", displayText(fields.shortvenue)));
-      venue.appendChild(document.createTextNode(")"));
+    if (venueName) {
+      card.appendChild(element("p", "publication__venue", venueName));
     }
-    card.appendChild(venue);
-    appendLinks(card, fields);
+
+    var actions = element("div", "publication__actions");
+    var linkDefs = [
+      ["Paper", fields.url],
+      ["DOI", fields.doi && (/^https?:\/\//i.test(fields.doi) ? fields.doi : "https://doi.org/" + fields.doi)],
+      ["PDF", fields.pdf],
+      ["Code", fields.code]
+    ];
+    linkDefs.forEach(function (item) {
+      var url = (item[1] || "").trim();
+      if (/^https?:\/\//i.test(url) || /^(?!\/|\.\.\/)[\w./-]+$/i.test(url)) {
+        var link = element("a", "pub-action-btn");
+        link.href = url;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.appendChild(svgIcon('<path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/>'));
+        link.appendChild(document.createTextNode(item[0]));
+        actions.appendChild(link);
+      }
+    });
+
+    var bibString = formatBibtex(publication);
+    var bibBtn = element("button", "pub-action-btn");
+    bibBtn.type = "button";
+    bibBtn.setAttribute("aria-expanded", "false");
+    bibBtn.appendChild(svgIcon('<polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>'));
+    bibBtn.appendChild(document.createTextNode("BibTeX"));
+    actions.appendChild(bibBtn);
+    card.appendChild(actions);
+
+    var bibDrawer = element("div", "publication__bibtex");
+    bibDrawer.hidden = true;
+    var bibBar = element("div", "publication__bibtex-bar");
+    bibBar.appendChild(element("span", "", publication.key + ".bib"));
+    var copyBtn = element("button", "publication__bibtex-copy", "Copy BibTeX");
+    copyBtn.type = "button";
+    var copyTimer = null;
+    copyBtn.addEventListener("click", function () {
+      copyToClipboard(bibString, function () {
+        copyBtn.textContent = "Copied \u2713";
+        copyBtn.classList.add("is-copied");
+        clearTimeout(copyTimer);
+        copyTimer = setTimeout(function () {
+          copyBtn.textContent = "Copy BibTeX";
+          copyBtn.classList.remove("is-copied");
+        }, 1800);
+      });
+    });
+    bibBar.appendChild(copyBtn);
+    bibDrawer.appendChild(bibBar);
+    bibDrawer.appendChild(element("pre", "", bibString));
+    card.appendChild(bibDrawer);
+
+    bibBtn.addEventListener("click", function () {
+      var open = bibDrawer.hidden;
+      bibDrawer.hidden = !open;
+      bibBtn.setAttribute("aria-expanded", String(open));
+    });
+
     return card;
+  }
+
+  function renderSummary(root, groups) {
+    var summary = root.querySelector("[data-pub-summary]");
+    if (!summary) return;
+    var total = groups.conference.length + groups.journal.length + groups.other.length;
+    summary.replaceChildren();
+    var parts = [
+      [total, total === 1 ? "publication" : "publications"],
+      [groups.conference.length, "conference"],
+      [groups.journal.length, "journal"]
+    ];
+    if (groups.other.length) parts.push([groups.other.length, "other"]);
+    parts.forEach(function (part, idx) {
+      if (idx) summary.appendChild(element("span", "publication-summary__sep", "\u00b7"));
+      var wrap = element("span");
+      wrap.appendChild(element("strong", "", String(part[0])));
+      wrap.appendChild(document.createTextNode(" " + part[1]));
+      summary.appendChild(wrap);
+    });
+  }
+
+  function matchesFilter(pub, state) {
+    if (state.type !== "all" && pub.group !== state.type) return false;
+    if (state.year !== "all" && displayText(pub.fields.year) !== state.year) return false;
+    if (state.query) {
+      var haystack = [
+        displayText(pub.fields.title),
+        splitAuthors(pub.fields.author).join(" "),
+        displayText(pub.fields.journal || pub.fields.booktitle || pub.fields.school || ""),
+        displayText(pub.fields.shortvenue || ""),
+        displayText(pub.fields.year)
+      ].join(" ").toLowerCase();
+      if (haystack.indexOf(state.query) === -1) return false;
+    }
+    return true;
   }
 
   function renderPublications(root, entries) {
     var mount = root.querySelector("[data-publications]");
     if (!mount) return;
     var groups = groupPublications(entries);
-    mount.replaceChildren();
-    [["conference", "Conference papers"], ["journal", "Journal papers"], ["other", "Other publications"]]
-      .forEach(function (group) {
-        var papers = groups[group[0]];
+    renderSummary(root, groups);
+
+    var state = { type: "all", year: "all", query: "" };
+    var allPapers = groups.conference.concat(groups.journal, groups.other);
+    var yearSet = {};
+    allPapers.forEach(function (p) {
+      var y = displayText(p.fields.year);
+      if (y) yearSet[y] = true;
+    });
+    var years = Object.keys(yearSet).sort(function (a, b) {
+      return (parseInt(b, 10) || 0) - (parseInt(a, 10) || 0);
+    });
+
+    function paintList() {
+      mount.replaceChildren();
+      var sections = [
+        ["conference", "Conference Papers"],
+        ["journal", "Journal Papers"],
+        ["other", "Other Publications"]
+      ];
+      var renderedCount = 0;
+      sections.forEach(function (spec) {
+        var papers = groups[spec[0]].filter(function (paper) {
+          return matchesFilter(paper, state);
+        });
         if (!papers.length) return;
+        renderedCount += papers.length;
         var section = element("section", "publication-section");
         var heading = element("div", "publication-section__heading");
-        heading.appendChild(element("h2", "", group[1]));
+        heading.appendChild(element("h2", "", spec[1]));
         heading.appendChild(element("span", "publication-section__count",
           papers.length + (papers.length === 1 ? " paper" : " papers")));
         section.appendChild(heading);
@@ -258,6 +414,124 @@
         section.appendChild(list);
         mount.appendChild(section);
       });
+
+      if (!renderedCount) {
+        var empty = element("div", "publication-empty");
+        empty.appendChild(element("p", "", "No publications match the current filter criteria."));
+        var resetBtn = element("button", "pub-action-btn", "Reset filters");
+        resetBtn.type = "button";
+        resetBtn.addEventListener("click", function () {
+          state.type = "all";
+          state.year = "all";
+          state.query = "";
+          syncToolbar();
+          paintList();
+        });
+        empty.appendChild(resetBtn);
+        mount.appendChild(empty);
+      }
+    }
+
+    var toolbar = root.querySelector("[data-pub-toolbar]");
+    var pillButtons = [];
+    var yearSelect = null;
+    var searchInput = null;
+    var searchClear = null;
+
+    function syncToolbar() {
+      pillButtons.forEach(function (item) {
+        var active = item.key === state.type;
+        item.btn.classList.toggle("is-active", active);
+        item.btn.setAttribute("aria-pressed", String(active));
+      });
+      if (yearSelect) yearSelect.value = state.year;
+      if (searchInput) searchInput.value = state.query;
+      if (searchClear) searchClear.hidden = !state.query;
+    }
+
+    if (toolbar) {
+      toolbar.replaceChildren();
+      toolbar.hidden = false;
+
+      var pillsWrap = element("div", "pub-filter-pills");
+      pillsWrap.setAttribute("role", "group");
+      pillsWrap.setAttribute("aria-label", "Filter publications by category");
+      var categories = [
+        ["all", "All", allPapers.length],
+        ["conference", "Conference", groups.conference.length],
+        ["journal", "Journal", groups.journal.length]
+      ];
+      if (groups.other.length) categories.push(["other", "Other", groups.other.length]);
+
+      categories.forEach(function (cat) {
+        var btn = element("button", "pub-pill" + (cat[0] === "all" ? " is-active" : ""));
+        btn.type = "button";
+        btn.setAttribute("aria-pressed", String(cat[0] === "all"));
+        btn.appendChild(document.createTextNode(cat[1]));
+        btn.appendChild(element("span", "pub-pill__count", String(cat[2])));
+        btn.addEventListener("click", function () {
+          state.type = cat[0];
+          syncToolbar();
+          paintList();
+        });
+        pillsWrap.appendChild(btn);
+        pillButtons.push({ key: cat[0], btn: btn });
+      });
+      toolbar.appendChild(pillsWrap);
+
+      var controls = element("div", "pub-toolbar__controls");
+
+      yearSelect = element("select", "pub-year-select");
+      yearSelect.setAttribute("aria-label", "Filter publications by year");
+      var allOpt = element("option", "", "All years");
+      allOpt.value = "all";
+      yearSelect.appendChild(allOpt);
+      years.forEach(function (yr) {
+        var opt = element("option", "", yr);
+        opt.value = yr;
+        yearSelect.appendChild(opt);
+      });
+      yearSelect.addEventListener("change", function () {
+        state.year = yearSelect.value;
+        paintList();
+      });
+      controls.appendChild(yearSelect);
+
+      var searchBox = element("div", "pub-search-box");
+      var searchIcon = svgIcon('<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>');
+      searchIcon.setAttribute("class", "pub-search-box__icon");
+      searchBox.appendChild(searchIcon);
+
+      searchInput = element("input", "pub-search-input");
+      searchInput.type = "search";
+      searchInput.placeholder = "Search papers, venue\u2026";
+      searchInput.setAttribute("aria-label", "Search publications");
+      searchBox.appendChild(searchInput);
+
+      searchClear = element("button", "pub-search-clear", "\u00d7");
+      searchClear.type = "button";
+      searchClear.hidden = true;
+      searchClear.setAttribute("aria-label", "Clear search");
+      searchClear.addEventListener("click", function () {
+        state.query = "";
+        searchInput.value = "";
+        searchClear.hidden = true;
+        searchInput.focus();
+        paintList();
+      });
+      searchBox.appendChild(searchClear);
+
+      searchInput.addEventListener("input", function () {
+        state.query = searchInput.value.trim().toLowerCase();
+        searchClear.hidden = !state.query;
+        paintList();
+      });
+
+      controls.appendChild(searchBox);
+      toolbar.appendChild(controls);
+    }
+
+    paintList();
   }
 
   function loadPublications(root) {
@@ -279,12 +553,22 @@
   }
 
   if (typeof module !== "undefined" && module.exports) {
-    module.exports = { parseBibtex: parseBibtex, displayText: displayText,
-      splitAuthors: splitAuthors, isHaoYu: isHaoYu, groupPublications: groupPublications };
+    module.exports = {
+      parseBibtex: parseBibtex,
+      displayText: displayText,
+      splitAuthors: splitAuthors,
+      isHaoYu: isHaoYu,
+      groupPublications: groupPublications,
+      parseVenueBadge: parseVenueBadge,
+      formatBibtex: formatBibtex
+    };
   }
   if (typeof document !== "undefined") {
     window.loadPublications = loadPublications;
-    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { loadPublications(document); });
-    else loadPublications(document);
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", function () { loadPublications(document); });
+    } else {
+      loadPublications(document);
+    }
   }
 }());

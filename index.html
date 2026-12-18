@@ -1,233 +1,528 @@
 <!doctype html>
-<html lang="en" class="no-js">
+<html lang="en">
 
 <head>
 	<meta charset="utf-8">
 
-	<!-- begin SEO -->
+	<!-- SEO -->
 	<title>Hao Yu - Homepage</title>
+	<meta name="description" content="Hao Yu is an Associate Professor in the School of Computer Science and Engineering at Central South University.">
 	<meta property="og:locale" content="en">
 	<meta property="og:site_name" content="Hao Yu">
-	<meta property="og:title" content="Hao Yu">
+	<meta property="og:title" content="Hao Yu - Homepage">
 	<link rel="canonical" href="https://csyuhao.github.io/">
 	<meta property="og:url" content="https://csyuhao.github.io/">
 	<meta property="og:description" content="Hao Yu is an Associate Professor at Central South University.">
-	<!-- end SEO -->
 
-	<meta name="HandheldFriendly" content="True">
-	<meta name="MobileOptimized" content="320">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="theme-color" content="#f6f5f0">
 
-	<script>
-		document.documentElement.className = document.documentElement.className.replace(/\bno-js\b/g, '') + ' js ';
-	</script>
-
-	<!-- For all browsers -->
-	<link rel="stylesheet" href="assets/css/main.css">
 	<link rel="stylesheet" href="assets/css/site.css">
-	<meta http-equiv="cleartype" content="on">
-
 	<link rel="icon" type="image/png" sizes="192x192" href="images/hat-192x192.png">
 	<link rel="manifest" href="images/site.webmanifest">
-
-	<meta name="theme-color" content="#f5f8f7">
-
-	<script
-		type="text/x-mathjax-config"> MathJax.Hub.Config({ TeX: { equationNumbers: { autoNumber: "all" } } }); </script>
-	<script type="text/x-mathjax-config">
-		MathJax.Hub.Config({
-			tex2jax: {
-			inlineMath: [ ['$','$'], ["\\(","\\)"] ],
-			processEscapes: true
-			}
-		});
-	</script>
-	<script src='https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.4/latest.js?config=TeX-MML-AM_CHTML' async></script>
-
 </head>
 
 <body>
-	<div class="masthead">
+	<header class="masthead">
 		<div class="masthead__inner-wrap">
-			<div class="masthead__menu">
-				<nav id="site-nav" class="site-nav" aria-label="Main navigation">
-					<ul class="visible-links">
-						<li class="masthead__menu-item masthead__menu-item--lg masthead__menu-home-item is-active" id="homeLink"> <a href="index.html" aria-current="page">Homepage</a></li>
-						<li class="masthead__menu-item" id="publicationsLink"><a href="publications.html">Publications</a></li>
-						<li class="masthead__menu-item" id="servicesLink"><a href="services.html">Recent Services</a></li>
-					</ul>
-				</nav>
-			</div>
+			<a class="masthead__brand" href="index.html" data-nav-target="home">
+				<span>Hao Yu</span>
+				<span class="masthead__brand-cn">于灏</span>
+			</a>
+			<nav id="site-nav" class="site-nav" aria-label="Main navigation">
+				<ul class="visible-links">
+					<li class="masthead__menu-item is-active" id="homeLink"><a href="index.html" data-nav-target="home" aria-current="page">Homepage</a></li>
+					<li class="masthead__menu-item" id="publicationsLink"><a href="publications.html" data-nav-target="publications">Publications</a></li>
+					<li class="masthead__menu-item" id="servicesLink"><a href="services.html" data-nav-target="services">Recent Services</a></li>
+				</ul>
+			</nav>
 		</div>
-	</div>
+	</header>
 
 	<div id="main" role="main">
-
-		<div class="sidebar sticky">
+		<aside class="sidebar sticky" aria-label="Author profile">
 			<div itemscope itemtype="http://schema.org/Person" class="profile_box">
 				<div class="author__avatar">
-					<img src="images/haoyu.jpg" class="author__avatar" alt="Portrait of Hao Yu" width="175" height="175">
+					<div class="author__avatar-frame">
+						<img src="images/haoyu.jpg" alt="Portrait of Hao Yu" width="126" height="126" itemprop="image">
+					</div>
 				</div>
 
 				<div class="author__content">
-					<h3 class="author__name">Hao Yu (于灏)</h3>
-					<p class="author__bio">Associate Professor<br>School of Computer Science and Engineering<br>Central South University</p>
+					<h2 class="author__name" itemprop="name">Hao Yu<span class="author__name-cn">于灏</span></h2>
+					<p class="author__title" itemprop="jobTitle">Associate Professor</p>
+					<p class="author__bio" itemprop="affiliation">School of Computer Science and Engineering<br>Central South University</p>
 				</div>
 
 				<div class="author__urls-wrapper">
-					<ul class="author__urls social-icons">
-						<li><i class="fa fa-fw fa-map-marker" aria-hidden="true"></i> Changsha, China</li>
-						<li><a href="mailto:csyuhao@csu.edu.cn"><i class="fas fa-fw fa-envelope" aria-hidden="true"></i>csyuhao@csu.edu.cn</a></li>
-						<li><a href="https://orcid.org/0000-0001-9044-4841" target="_blank" rel="noopener noreferrer"><span class="orcid-mark" aria-hidden="true">iD</span>ORCID</a></li>
-						<li><a href="https://scholar.google.com/citations?user=ygRUerEAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer"><span class="scholar-mark" aria-hidden="true">G</span>Google Scholar</a></li>
+					<ul class="author__urls">
+						<li>
+							<svg class="author__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+								<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
+								<circle cx="12" cy="10" r="3"/>
+							</svg>
+							<span itemprop="homeLocation">Changsha, China</span>
+						</li>
+						<li class="author__url-item--interactive">
+							<div class="author__email-row">
+								<a href="mailto:csyuhao@csu.edu.cn" itemprop="email">
+									<svg class="author__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+										<rect width="20" height="16" x="2" y="4" rx="2"/>
+										<path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+									</svg>
+									<span>csyuhao@csu.edu.cn</span>
+								</a>
+								<button type="button" class="copy-email-btn" id="copyEmailBtn" data-email="csyuhao@csu.edu.cn" title="Copy email address" aria-label="Copy email address">
+									<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+										<rect width="13" height="13" x="9" y="9" rx="2" ry="2"/>
+										<path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+									</svg>
+								</button>
+							</div>
+						</li>
+						<li class="author__url-item--interactive">
+							<a href="https://orcid.org/0000-0001-9044-4841" target="_blank" rel="noopener noreferrer" itemprop="sameAs">
+								<span class="orcid-mark" aria-hidden="true">iD</span>
+								<span>ORCID</span>
+							</a>
+						</li>
+						<li class="author__url-item--interactive">
+							<a href="https://scholar.google.com/citations?user=ygRUerEAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer" itemprop="sameAs">
+								<span class="scholar-mark" aria-hidden="true">G</span>
+								<span>Google Scholar</span>
+							</a>
+						</li>
 					</ul>
 				</div>
 			</div>
-
-
-		</div>
-
+		</aside>
 
 		<article class="page" itemscope itemtype="http://schema.org/CreativeWork">
-			<meta itemprop="headline" content="">
+			<meta itemprop="headline" content="Hao Yu - Homepage">
 			<div class="page__inner-wrap">
-				<section class="page__content" itemprop="text">
-					<p class="biography">Hao Yu is an Associate Professor in the School of Computer Science and Engineering at Central South University. His research focuses on trustworthy machine learning, with an emphasis on adversarial robustness, backdoor attacks and defenses, and the security of graph neural networks and large language models.</p>
-					<p class="biography">He received his Ph.D. in Computer Science and Technology from the National University of Defense Technology in 2026, under the supervision of Prof. <a href="https://xinwangliu.github.io">Xinwang Liu</a>. He received his M.S. in Cyberspace Science and Technology from Beijing Institute of Technology in 2022, where he worked with Prof. <a href="https://mengshen-office.github.io">Meng Shen</a>, and his B.S. in Computer Science and Technology from Inner Mongolia University in 2019.</p>
-					<p class="biography">His work has appeared in venues including NDSS, ICML, ACM MM, IEEE Transactions on Information Forensics and Security (TIFS), IEEE Transactions on Knowledge and Data Engineering (TKDE), and IEEE Transactions on Dependable and Secure Computing (TDSC).</p>
+				<section class="page__content" id="pageContent" itemprop="text">
+					<section class="home-section" aria-labelledby="about-me">
+						<div class="section-heading">
+							<h1 class="section-heading__title" id="about-me">
+								<span class="section-heading__icon" aria-hidden="true">
+									<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+										<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/>
+										<circle cx="12" cy="7" r="4"/>
+									</svg>
+								</span>
+								<span>Biography</span>
+							</h1>
+						</div>
 
-					<h1 id="-news">🔥 Recent Highlights</h1>
-					<ul>
-						<li><em>2026.12</em>: Four papers are accepted by AAAI, NDSS, and ICLR, respectively.</li>
-						<li><em>2026.09</em>: One paper is accepted by IEEE TPAMI.</li>
-						<li><em>2026.05</em>: Two papers are accepted by ICML 2026.</li>
-						<li><em>2026.01</em>: Two papers are accepted by IEEE TIFS and TKDE, respectively.</li>
-						<li><em>2025.11</em>: One paper is accepted by IEEE TIFS. </li>
-						<li><em>2025.11</em>: Two papers are accepted by AAAI 2026.</li>
-						<li><em>2025.10</em>: One paper is accepted by NeurIPS 2025.</li>
-						<li><em>2025.08</em>: One paper is accepted by NDSS 2026.</li>
-						<li><em>2025.06</em>: One paper is accepted by IEEE TNNLS.</li>
-						<li><em>2025.05</em>: Two papers are accepted by ICML 2025.</li>
-						<li><em>2024.12</em>: Invited to serve as a meta-reviewer for IJCNN 2025.</li>
-						<li><em>2024.10</em>: One paper titled "GZOO: Black-box Node Injection Attack on Graph Neural Networks via Zeroth-order Optimization" is accepted by IEEE TKDE. </li>
-						<li><em>2024.09</em>: One paper titled "DShield: Defending against Backdoor Attacks on Graph Neural
-							Networks via Discrepancy Learning" is accepted by <a href="https://www.ndss-symposium.org/ndss2025/">NDSS 2025</a>.</li>
-					</ul>
+						<p class="biography">Hao Yu is an Associate Professor in the School of Computer Science and Engineering at Central South University. His research centers on trustworthy machine learning, with a focus on adversarial robustness, backdoor attacks and defenses, and the security of graph neural networks, federated learning, and large language models.</p>
+						<p class="biography">He received his Ph.D. in Computer Science and Technology from the National University of Defense Technology in 2026 under the supervision of Prof. <a href="https://xinwangliu.github.io" target="_blank" rel="noopener noreferrer">Xinwang Liu</a>. Previously, he received his M.S. in Cyberspace Science and Technology from Beijing Institute of Technology in 2022 with Prof. <a href="https://mengshen-office.github.io" target="_blank" rel="noopener noreferrer">Meng Shen</a>, and his B.S. in Computer Science and Technology from Inner Mongolia University in 2019.</p>
+						<p class="biography">His work has appeared in leading venues including IEEE TPAMI, NeurIPS, ICML, ICLR, NDSS, AAAI, ACM MM, IEEE TIFS, IEEE TKDE, IEEE TDSC, and IEEE TNNLS, with Oral and Spotlight presentations.</p>
 
-					<h1 id="-research">💻 Research</h1>
-					<p>His research investigates vulnerabilities in machine learning models and develops methods to improve their security and robustness. His current interests span three areas:</p>
-					<ul>
-						<li>
-							<strong>Graph Neural Network Security:</strong>
-							Analyzing adversarial attacks and backdoor attacks on graph neural networks (GNNs), and developing detection and defense methods to improve robustness.
-						</li>
-						<li>
-							<strong>Large Language Model Security:</strong>
-							Investigating jailbreak attacks and adversarial robustness in large language models (LLMs) and vision-language models (VLMs), including attacks that combine textual and visual prompts.
-						</li>
-						<li>
-							<strong>Robust Multimodal and Multi-View Learning:</strong>
-							Developing robust methods for representation learning and clustering with multimodal and multi-view data, with an emphasis on adversarial perturbations, missing views, and cross-view sample alignment.
-						</li>
-					</ul>
+						<div class="openings-callout" role="note" aria-label="Prospective students and collaborators">
+							<span class="openings-callout__icon" aria-hidden="true">
+								<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+									<path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+									<path d="M6 12v5c3 3 9 3 12 0v-5"/>
+								</svg>
+							</span>
+							<p><strong>Prospective Students &amp; Collaborators:</strong> Self-motivated M.S. students, undergraduate research interns, and academic collaborators interested in trustworthy ML, graph/federated security, or LLM safety are warmly invited to reach out via <a href="mailto:csyuhao@csu.edu.cn">email</a> with a CV and brief research statement.</p>
+						</div>
+					</section>
 
-					<h1 id="-teaching">🎉 Honors</h1>
-					<ul>
-						<li>Chinese National Scholarship. Nov. 2024<br/> </li>
-						<li>Excellent Student of National University of Defense Technology. Nov. 2024<br/> </li>
-					</ul>
+					<section class="home-section" aria-labelledby="recent-highlights">
+						<div class="section-heading">
+							<h2 class="section-heading__title" id="recent-highlights">
+								<span class="section-heading__icon" aria-hidden="true">
+									<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+										<path d="M12 2v4"/>
+										<path d="m16.2 7.8 2.9-2.9"/>
+										<path d="M18 12h4"/>
+										<path d="m16.2 16.2 2.9 2.9"/>
+										<path d="M12 18v4"/>
+										<path d="m4.9 19.1 2.9-2.9"/>
+										<path d="M2 12h4"/>
+										<path d="m4.9 4.9 2.9 2.9"/>
+									</svg>
+								</span>
+								<span>Recent Highlights</span>
+							</h2>
+							<a class="section-heading__action" href="publications.html" data-nav-target="publications">
+								<span>All papers</span>
+								<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+									<path d="M5 12h14"/>
+									<path d="m12 5 7 7-7 7"/>
+								</svg>
+							</a>
+						</div>
 
+						<ol class="highlights-timeline" data-highlights-list>
+							<li class="highlight-item">
+								<span class="highlight-item__date">2026.12</span>
+								<span class="highlight-item__dot" aria-hidden="true"></span>
+								<span class="highlight-item__text">Four papers accepted to <span class="highlight-venue">ICLR 2027</span> (2), <span class="highlight-venue">NDSS 2027</span>, and <span class="highlight-venue">AAAI 2027</span>.</span>
+							</li>
+							<li class="highlight-item">
+								<span class="highlight-item__date">2026.09</span>
+								<span class="highlight-item__dot" aria-hidden="true"></span>
+								<span class="highlight-item__text">One paper accepted to <span class="highlight-venue">IEEE TPAMI</span>.</span>
+							</li>
+							<li class="highlight-item">
+								<span class="highlight-item__date">2026.05</span>
+								<span class="highlight-item__dot" aria-hidden="true"></span>
+								<span class="highlight-item__text">Two papers accepted to <span class="highlight-venue">ICML 2026</span> (including one <span class="highlight-honor">Spotlight</span>).</span>
+							</li>
+							<li class="highlight-item">
+								<span class="highlight-item__date">2026.01</span>
+								<span class="highlight-item__dot" aria-hidden="true"></span>
+								<span class="highlight-item__text">Two papers accepted to <span class="highlight-venue">IEEE TIFS</span> and <span class="highlight-venue">IEEE TKDE</span>.</span>
+							</li>
+							<li class="highlight-item">
+								<span class="highlight-item__date">2025.11</span>
+								<span class="highlight-item__dot" aria-hidden="true"></span>
+								<span class="highlight-item__text">Two papers accepted to <span class="highlight-venue">AAAI 2026</span> (including one <span class="highlight-honor">Oral</span>) and one paper accepted to <span class="highlight-venue">IEEE TIFS</span>.</span>
+							</li>
+							<li class="highlight-item">
+								<span class="highlight-item__date">2025.10</span>
+								<span class="highlight-item__dot" aria-hidden="true"></span>
+								<span class="highlight-item__text">One paper accepted to <span class="highlight-venue">NeurIPS 2025</span>.</span>
+							</li>
+							<li class="highlight-item is-hidden" data-highlight-extra>
+								<span class="highlight-item__date">2025.08</span>
+								<span class="highlight-item__dot" aria-hidden="true"></span>
+								<span class="highlight-item__text">One paper accepted to <span class="highlight-venue">NDSS 2026</span>.</span>
+							</li>
+							<li class="highlight-item is-hidden" data-highlight-extra>
+								<span class="highlight-item__date">2025.06</span>
+								<span class="highlight-item__dot" aria-hidden="true"></span>
+								<span class="highlight-item__text">One paper accepted to <span class="highlight-venue">IEEE TNNLS</span>.</span>
+							</li>
+							<li class="highlight-item is-hidden" data-highlight-extra>
+								<span class="highlight-item__date">2025.05</span>
+								<span class="highlight-item__dot" aria-hidden="true"></span>
+								<span class="highlight-item__text">Two papers accepted to <span class="highlight-venue">ICML 2025</span>.</span>
+							</li>
+							<li class="highlight-item is-hidden" data-highlight-extra>
+								<span class="highlight-item__date">2024.12</span>
+								<span class="highlight-item__dot" aria-hidden="true"></span>
+								<span class="highlight-item__text">Invited to serve as a Meta-Reviewer for <span class="highlight-venue">IJCNN 2025</span>.</span>
+							</li>
+							<li class="highlight-item is-hidden" data-highlight-extra>
+								<span class="highlight-item__date">2024.10</span>
+								<span class="highlight-item__dot" aria-hidden="true"></span>
+								<span class="highlight-item__text"><em>&ldquo;GZOO: Black-Box Node Injection Attack on Graph Neural Networks via Zeroth-Order Optimization&rdquo;</em> accepted to <span class="highlight-venue">IEEE TKDE</span>.</span>
+							</li>
+							<li class="highlight-item is-hidden" data-highlight-extra>
+								<span class="highlight-item__date">2024.09</span>
+								<span class="highlight-item__dot" aria-hidden="true"></span>
+								<span class="highlight-item__text"><em>&ldquo;DShield: Defending against Backdoor Attacks on Graph Neural Networks via Discrepancy Learning&rdquo;</em> accepted to <a href="https://www.ndss-symposium.org/ndss2025/" target="_blank" rel="noopener noreferrer">NDSS 2025</a>.</span>
+							</li>
+						</ol>
+
+						<div class="highlights-toggle-wrap">
+							<button type="button" class="highlights-toggle" data-highlights-toggle aria-expanded="false">
+								<span data-toggle-label>Show 6 earlier highlights</span>
+								<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+									<path d="m6 9 6 6 6-6"/>
+								</svg>
+							</button>
+						</div>
+					</section>
+
+					<section class="home-section" aria-labelledby="research-interests">
+						<div class="section-heading">
+							<h2 class="section-heading__title" id="research-interests">
+								<span class="section-heading__icon" aria-hidden="true">
+									<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+										<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/>
+										<path d="m9 12 2 2 4-4"/>
+									</svg>
+								</span>
+								<span>Research</span>
+							</h2>
+						</div>
+
+						<p class="research-lead">His research uncovers security vulnerabilities in modern machine learning systems and builds principled defenses to make them trustworthy. His current work concentrates on three core pillars:</p>
+
+						<div class="research-grid">
+							<div class="research-card">
+								<div class="research-card__icon" aria-hidden="true">
+									<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+										<circle cx="18" cy="5" r="3"/>
+										<circle cx="6" cy="12" r="3"/>
+										<circle cx="18" cy="19" r="3"/>
+										<line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/>
+										<line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+									</svg>
+								</div>
+								<div class="research-card__body">
+									<h3>Graph &amp; Federated Learning Security</h3>
+									<p>Characterizing adversarial and backdoor threats in graph neural networks (GNNs) and federated learning&mdash;including subgraph federated learning&mdash;and developing detection and defense methods for structural and distributed robustness.</p>
+								</div>
+							</div>
+
+							<div class="research-card">
+								<div class="research-card__icon" aria-hidden="true">
+									<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+										<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/>
+										<path d="M12 8v4"/>
+										<path d="M12 16h.01"/>
+									</svg>
+								</div>
+								<div class="research-card__body">
+									<h3>LLM &amp; Multimodal Model Safety</h3>
+									<p>Studying jailbreak attacks, safety guardrails, backdoor revision, and AI-generated text detection across large language models (LLMs) and vision-language models (VLMs), including cross-modal textual-visual threats.</p>
+								</div>
+							</div>
+
+							<div class="research-card">
+								<div class="research-card__icon" aria-hidden="true">
+									<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+										<polygon points="12 2 2 7 12 12 22 7 12 2"/>
+										<polyline points="2 17 12 22 22 17"/>
+										<polyline points="2 12 12 17 22 12"/>
+									</svg>
+								</div>
+								<div class="research-card__body">
+									<h3>Robust Multi-View &amp; Multimodal Learning</h3>
+									<p>Designing resilient representation learning and clustering algorithms for multi-view and multimodal data under adversarial perturbations, incomplete views, and cross-view sample misalignment.</p>
+								</div>
+							</div>
+						</div>
+					</section>
+
+					<section class="home-section" aria-labelledby="honors-awards">
+						<div class="section-heading">
+							<h2 class="section-heading__title" id="honors-awards">
+								<span class="section-heading__icon" aria-hidden="true">
+									<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+										<circle cx="12" cy="8" r="6"/>
+										<path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/>
+									</svg>
+								</span>
+								<span>Honors</span>
+							</h2>
+						</div>
+
+						<ul class="honors-list">
+							<li>
+								<span class="honors-list__title">Chinese National Scholarship</span>
+								<span class="honors-list__date">Nov. 2024</span>
+							</li>
+							<li>
+								<span class="honors-list__title">Excellent Student of National University of Defense Technology</span>
+								<span class="honors-list__date">Nov. 2024</span>
+							</li>
+						</ul>
+					</section>
 				</section>
 			</div>
 		</article>
 	</div>
 
-	<footer class="site-updated" id="site-updated" hidden>
-		Last updated: <time id="site-updated-time"></time> (UTC+8)
+	<footer class="site-footer">
+		<div class="site-footer__inner">
+			<span>&copy; Hao Yu &middot; Central South University</span>
+			<p class="site-updated" id="site-updated" hidden>
+				Last updated: <time id="site-updated-time"></time> (UTC+8)
+			</p>
+		</div>
 	</footer>
 
 	<script src="assets/js/publications.js"></script>
-	<script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
 	<script>
-		$(document).ready(function () {
+		(function () {
+			"use strict";
 
-			var originalContent = $(".page__content").html();
-			function setActive(linkId) {
-				$("#site-nav .masthead__menu-item").removeClass("is-active").find("a").removeAttr("aria-current");
-				$("#" + linkId).addClass("is-active").find("a").attr("aria-current", "page");
+			var contentEl = document.getElementById("pageContent");
+			var originalHomeHtml = contentEl.innerHTML;
+			var pageCache = {};
+
+			var routes = {
+				home: { linkId: "homeLink", title: "Hao Yu - Homepage", hash: "" },
+				publications: { linkId: "publicationsLink", title: "Hao Yu - Publications", url: "publications.html", selector: ".publications-page", hash: "#publications" },
+				services: { linkId: "servicesLink", title: "Hao Yu - Recent Services", url: "services.html", selector: ".services-page", hash: "#services" }
+			};
+
+			function setActiveNav(routeKey) {
+				var navItems = document.querySelectorAll("#site-nav .masthead__menu-item");
+				navItems.forEach(function (item) {
+					item.classList.remove("is-active");
+					var anchor = item.querySelector("a");
+					if (anchor) anchor.removeAttribute("aria-current");
+				});
+				var activeItem = document.getElementById(routes[routeKey].linkId);
+				if (activeItem) {
+					activeItem.classList.add("is-active");
+					var activeAnchor = activeItem.querySelector("a");
+					if (activeAnchor) activeAnchor.setAttribute("aria-current", "page");
+				}
+				document.title = routes[routeKey].title;
 			}
 
-			$("#publicationsLink").on("click", function (e) {
-				// Prevent the default behavior of the link (prevent navigation)
-				e.preventDefault();
-
-				// Load content from team.html and insert it into the page
-				$.ajax({
-					url: "publications.html",
-					dataType: "html",
-					success: function (data) {
-						var publicationPage = new DOMParser().parseFromString(data, "text/html").querySelector(".publications-page");
-						if (!publicationPage) { window.location.href = "publications.html"; return; }
-						var publicationContent = $("<div>").addClass("publications-page").html(publicationPage.innerHTML);
-						$(".page__content").empty().append(publicationContent);
-						loadPublications(publicationContent[0]);
-						setActive("publicationsLink");
-					},
-					error: function () {
-						window.location.href = "publications.html";
+			function bindHighlightsToggle(scope) {
+				var btn = scope.querySelector("[data-highlights-toggle]");
+				if (!btn) return;
+				var extras = scope.querySelectorAll("[data-highlight-extra]");
+				var label = btn.querySelector("[data-toggle-label]");
+				var totalHidden = extras.length;
+				btn.addEventListener("click", function () {
+					var expanded = btn.getAttribute("aria-expanded") === "true";
+					var next = !expanded;
+					btn.setAttribute("aria-expanded", String(next));
+					extras.forEach(function (item) {
+						item.classList.toggle("is-hidden", !next);
+					});
+					if (label) {
+						label.textContent = next ? "Show fewer highlights" : "Show " + totalHidden + " earlier highlights";
 					}
 				});
+			}
+
+			function loadRoute(routeKey, updateHash) {
+				var route = routes[routeKey] || routes.home;
+				if (updateHash) {
+					if (route.hash) {
+						if (window.location.hash !== route.hash) history.pushState({ route: routeKey }, "", route.hash);
+					} else if (window.location.hash) {
+						history.pushState({ route: "home" }, "", window.location.pathname + window.location.search);
+					}
+				}
+
+				if (routeKey === "home") {
+					contentEl.innerHTML = originalHomeHtml;
+					bindHighlightsToggle(contentEl);
+					setActiveNav("home");
+					if (updateHash) window.scrollTo({ top: 0, behavior: "instant" });
+					return;
+				}
+
+				function mountHtml(html) {
+					var wrapper = document.createElement("div");
+					wrapper.className = route.selector.slice(1);
+					wrapper.innerHTML = html;
+					contentEl.replaceChildren(wrapper);
+					setActiveNav(routeKey);
+					if (routeKey === "publications" && typeof window.loadPublications === "function") {
+						window.loadPublications(wrapper);
+					}
+					if (updateHash) {
+						if (window.innerWidth <= 880) {
+							var pageTop = contentEl.getBoundingClientRect().top + window.scrollY - 72;
+							window.scrollTo({ top: Math.max(0, pageTop), behavior: "instant" });
+						} else {
+							window.scrollTo({ top: 0, behavior: "instant" });
+						}
+					}
+				}
+
+				if (pageCache[routeKey]) {
+					mountHtml(pageCache[routeKey]);
+					return;
+				}
+
+				fetch(route.url, { cache: "no-cache" })
+					.then(function (response) {
+						if (!response.ok) throw new Error("HTTP " + response.status);
+						return response.text();
+					})
+					.then(function (text) {
+						var doc = new DOMParser().parseFromString(text, "text/html");
+						var fragment = doc.querySelector(route.selector);
+						if (!fragment) {
+							window.location.href = route.url;
+							return;
+						}
+						pageCache[routeKey] = fragment.innerHTML;
+						mountHtml(fragment.innerHTML);
+					})
+					.catch(function () {
+						window.location.href = route.url;
+					});
+			}
+
+			document.addEventListener("click", function (event) {
+				var link = event.target.closest("[data-nav-target]");
+				if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+				var target = link.getAttribute("data-nav-target");
+				if (!routes[target]) return;
+				event.preventDefault();
+				loadRoute(target, true);
 			});
 
-			$("#servicesLink").on("click", function (e) {
-				// Prevent the default behavior of the link (prevent navigation)
-				e.preventDefault();
+			window.addEventListener("popstate", function () {
+				var hash = window.location.hash.replace(/^#/, "");
+				loadRoute(routes[hash] ? hash : "home", false);
+			});
 
-				// Load content from team.html and insert it into the page
-				$.ajax({
-					url: "services.html",
-					dataType: "html",
-					success: function (data) {
-						var servicePage = new DOMParser().parseFromString(data, "text/html");
-						var serviceContent = servicePage.querySelector(".services-page");
-						if (!serviceContent) { window.location.href = "services.html"; return; }
-						$(".page__content").empty().append($("<div>").addClass("services-page").html(serviceContent.innerHTML));
-						setActive("servicesLink");
-					},
-					error: function () {
-						window.location.href = "services.html";
+			bindHighlightsToggle(contentEl);
+
+			var initialHash = window.location.hash.replace(/^#/, "");
+			if (routes[initialHash] && initialHash !== "home") {
+				loadRoute(initialHash, false);
+			}
+
+			// Copy email interaction
+			var copyEmailBtn = document.getElementById("copyEmailBtn");
+			if (copyEmailBtn) {
+				var copyIcon = copyEmailBtn.innerHTML;
+				var checkIcon = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>';
+				var copyTimer = null;
+				copyEmailBtn.addEventListener("click", function () {
+					var email = copyEmailBtn.getAttribute("data-email");
+					if (!email) return;
+					var done = function () {
+						copyEmailBtn.classList.add("is-copied");
+						copyEmailBtn.innerHTML = checkIcon;
+						copyEmailBtn.title = "Copied!";
+						copyEmailBtn.setAttribute("aria-label", "Email copied");
+						clearTimeout(copyTimer);
+						copyTimer = setTimeout(function () {
+							copyEmailBtn.classList.remove("is-copied");
+							copyEmailBtn.innerHTML = copyIcon;
+							copyEmailBtn.title = "Copy email address";
+							copyEmailBtn.setAttribute("aria-label", "Copy email address");
+						}, 1800);
+					};
+					if (navigator.clipboard && navigator.clipboard.writeText) {
+						navigator.clipboard.writeText(email).then(done).catch(function () {});
+					} else {
+						var area = document.createElement("textarea");
+						area.value = email;
+						area.style.position = "fixed";
+						area.style.opacity = "0";
+						document.body.appendChild(area);
+						area.select();
+						try { document.execCommand("copy"); done(); } catch (err) {}
+						document.body.removeChild(area);
 					}
 				});
-			});
+			}
 
-			$("#homeLink").on("click", function (e) {
-				e.preventDefault();
-				// Show the original content and hide team content
-				$(".page__content").html(originalContent);
-				setActive("homeLink");
-			});
-		});
+			// Automatic last-updated timestamp
+			fetch("index.html", { method: "HEAD", cache: "no-store" })
+				.then(function (response) {
+					if (!response.ok) throw new Error("Could not read update time");
+					return response.headers.get("Last-Modified");
+				})
+				.then(function (value) {
+					var date = new Date(value);
+					if (!value || isNaN(date.getTime())) return;
+					var time = document.getElementById("site-updated-time");
+					time.dateTime = date.toISOString();
+					time.textContent = new Intl.DateTimeFormat("sv-SE", {
+						timeZone: "Asia/Shanghai",
+						year: "numeric",
+						month: "2-digit",
+						day: "2-digit",
+						hour: "2-digit",
+						minute: "2-digit",
+						hour12: false
+					}).format(date);
+					document.getElementById("site-updated").hidden = false;
+				})
+				.catch(function () {});
+		}());
 	</script>
-	<script>
-		fetch("index.html", { method: "HEAD", cache: "no-store" })
-			.then(function (response) {
-				if (!response.ok) throw new Error("Could not read update time");
-				return response.headers.get("Last-Modified");
-			})
-			.then(function (value) {
-				var date = new Date(value);
-				if (!value || isNaN(date.getTime())) return;
-				var time = document.getElementById("site-updated-time");
-				time.dateTime = date.toISOString();
-				time.textContent = new Intl.DateTimeFormat("sv-SE", {
-					timeZone: "Asia/Shanghai", year: "numeric", month: "2-digit",
-					day: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false
-				}).format(date);
-				document.getElementById("site-updated").hidden = false;
-			})
-			.catch(function () {});
-	</script>
-
 </body>
 
 </html>
